@@ -273,6 +273,16 @@
     justify-content: center;
     font-size: 22px;
     flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .card-icon img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+  }
+  .card-icon .icon-fallback {
+    font-size: 22px;
   }
   .card-name {
     font-size: 15px;
@@ -472,142 +482,142 @@ const ORGS = [
   // EĞİTİM
   { id:1, name:"Türkiye Eğitim Gönüllüleri Vakfı (TEGV)", short:"TEGV", icon:"📚", bg:"#E8EEF8",
     desc:"22 yıldır eğitim olanaklarının kısıtlı olduğu bölgelerde 2 milyondan fazla çocuğa destek veriyor. Gönüllülük temelli model.",
-    cats:["eğitim","çocuk"], kuruluş:1995, url:"https://www.tegv.org", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["eğitim","çocuk"], kuruluş:1995, url:"https://www.tegv.org", domain:"tegv.org", vergi:true, duzenli:true, uluslararasi:false },
   { id:2, name:"Türk Eğitim Vakfı (TEV)", short:"TEV", icon:"🎓", bg:"#E8EEF8",
     desc:"Maddi desteğe ihtiyaç duyan lise, üniversite ve doktora öğrencilerine burs sağlıyor. Türkiye'nin en köklü eğitim vakıflarından.",
-    cats:["eğitim"], kuruluş:1967, url:"https://www.tev.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["eğitim"], kuruluş:1967, url:"https://www.tev.org.tr", domain:"tev.org.tr", vergi:true, duzenli:true, uluslararasi:false },
   { id:3, name:"Darüşşafaka Cemiyeti", short:"Darüşşafaka", icon:"🏫", bg:"#E8EEF8",
     desc:"Yetim ve yoksul çocukları yatılı olarak okutan köklü eğitim kurumu. 1863'ten bu yana kesintisiz faaliyet gösteriyor.",
-    cats:["eğitim","çocuk"], kuruluş:1863, url:"https://www.darussafaka.org", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["eğitim","çocuk"], kuruluş:1863, url:"https://www.darussafaka.org", domain:"darussafaka.org", vergi:true, duzenli:true, uluslararasi:false },
   { id:4, name:"Eğitimde İyilik Vakfı", short:"EİV", icon:"✏️", bg:"#E8EEF8",
     desc:"Kırsal bölgedeki çocukların eğitime erişimini kolaylaştırmak amacıyla köy okullarına destek veriyor.",
-    cats:["eğitim","çocuk"], kuruluş:2015, url:"https://www.egitimdeiyilik.org", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["eğitim","çocuk"], kuruluş:2015, url:"https://www.egitimdeiyilik.org", domain:"egitimdeiyilik.org", vergi:true, duzenli:true, uluslararasi:false },
   { id:5, name:"Umut Çocukları Derneği", short:"UÇD", icon:"🌟", bg:"#E1F5FE",
     desc:"Sokakta yaşayan ve çalışmak zorunda kalan çocukları eğitime kazandırmaya çalışan sivil toplum kuruluşu.",
-    cats:["çocuk","eğitim"], kuruluş:2000, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["çocuk","eğitim"], kuruluş:2000, url:"#", domain:null, vergi:false, duzenli:true, uluslararasi:false },
 
   // SAĞLIK
   { id:6, name:"LÖSEMİ ile Savaş Vakfı (LÖSEV)", short:"LÖSEV", icon:"🩺", bg:"#F3E8FB",
     desc:"Lösemili ve kan hastası çocukların sağlık, eğitim ve tüm ihtiyaçlarını karşılıyor. Düzenli bağışla hayat kurtarıyorsunuz.",
-    cats:["sağlık","çocuk"], kuruluş:1998, url:"https://www.losev.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["sağlık","çocuk"], kuruluş:1998, url:"https://www.losev.org.tr", domain:"losev.org.tr", vergi:true, duzenli:true, uluslararasi:false },
   { id:7, name:"Türkiye Kanser Araştırma ve Savaş Kurumu (TKSAV)", short:"TKSAV", icon:"🎗️", bg:"#F3E8FB",
     desc:"Kanser araştırmalarını destekleyen ve kanser hastalarına ekonomik destek sağlayan köklü bir vakıf.",
-    cats:["sağlık"], kuruluş:1965, url:"https://www.tksav.org", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["sağlık"], kuruluş:1965, url:"https://www.tksav.org", domain:"tksav.org", vergi:true, duzenli:true, uluslararasi:false },
   { id:8, name:"Sağlık Gönüllüleri Derneği", short:"SGD", icon:"💊", bg:"#F3E8FB",
     desc:"Sağlık hizmetlerine erişimi kısıtlı kesimlere gönüllü sağlık desteği sağlıyor. Mobil klinik projeleri yürütüyor.",
-    cats:["sağlık"], kuruluş:2003, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+    cats:["sağlık"], kuruluş:2003, url:"#", domain:null, vergi:false, duzenli:false, uluslararasi:false },
   { id:9, name:"Alzheimer Derneği", short:"ADA TR", icon:"🧠", bg:"#F3E8FB",
     desc:"Alzheimer hastası bireylerin ve ailelerinin hayatını kolaylaştırmak için destek programları yürüten uzmanlaşmış dernek.",
-    cats:["sağlık","engelli"], kuruluş:2003, url:"https://www.alzheimerdernegi.org.tr", vergi:false, duzenli:false, uluslararasi:false },
+    cats:["sağlık","engelli"], kuruluş:2003, url:"https://www.alzheimerdernegi.org.tr", domain:"alzheimerdernegi.org.tr", vergi:false, duzenli:false, uluslararasi:false },
   { id:10, name:"Türkiye Diyabet Vakfı (TDV)", short:"TDV", icon:"🩸", bg:"#F3E8FB",
     desc:"Diyabet hastalarına destek ve farkındalık çalışmaları yürüten, düzenli bağış imkânı sunan köklü bir vakıf.",
-    cats:["sağlık"], kuruluş:1991, url:"https://www.turkiyediyabetvakfi.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["sağlık"], kuruluş:1991, url:"https://www.turkiyediyabetvakfi.org.tr", domain:"turkiyediyabetvakfi.org.tr", vergi:true, duzenli:true, uluslararasi:false },
 
   // ÇEVRE
   { id:11, name:"Doğa Derneği", short:"DD", icon:"🦉", bg:"#E8F5E9",
     desc:"Türkiye'nin biyolojik çeşitliğini koruma ve sürdürülebilir doğa politikaları oluşturma üzerine çalışan öncü STK.",
-    cats:["çevre"], kuruluş:2002, url:"https://www.dogadernegi.org", vergi:false, duzenli:true, uluslararasi:true },
+    cats:["çevre"], kuruluş:2002, url:"https://www.dogadernegi.org", domain:"dogadernegi.org", vergi:false, duzenli:true, uluslararasi:true },
   { id:12, name:"WWF Türkiye", short:"WWF-TR", icon:"🐼", bg:"#E8F5E9",
     desc:"Dünya Doğayı Koruma Vakfı'nın Türkiye kolu. Nesli tehlike altındaki türler ve ekosistem koruma projeleri yürütüyor.",
-    cats:["çevre","hayvan"], kuruluş:1996, url:"https://www.wwf.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+    cats:["çevre","hayvan"], kuruluş:1996, url:"https://www.wwf.org.tr", domain:"wwf.org.tr", vergi:true, duzenli:true, uluslararasi:true },
   { id:13, name:"Tema Vakfı", short:"TEMA", icon:"🌳", bg:"#E8F5E9",
     desc:"Türkiye'nin en büyük çevre vakıflarından biri. Erozyonla mücadele, ağaçlandırma ve ekolojik tarım alanlarında faaliyet gösteriyor.",
-    cats:["çevre"], kuruluş:1992, url:"https://www.tema.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["çevre"], kuruluş:1992, url:"https://www.tema.org.tr", domain:"tema.org.tr", vergi:true, duzenli:true, uluslararasi:false },
   { id:14, name:"Greenpeace Akdeniz", short:"GP Akdeniz", icon:"⚓", bg:"#E8F5E9",
     desc:"Çevre felaketlerine karşı kampanyalar yürüten uluslararası örgütün Türkiye ve Akdeniz bölgesi temsilciliği.",
-    cats:["çevre"], kuruluş:2000, url:"https://www.greenpeace.org/turkey", vergi:false, duzenli:true, uluslararasi:true },
+    cats:["çevre"], kuruluş:2000, url:"https://www.greenpeace.org/turkey", domain:"greenpeace.org", vergi:false, duzenli:true, uluslararasi:true },
 
   // HAYVAN
   { id:15, name:"Haytap (Hayvan Hakları Federasyonu)", short:"HAYTAP", icon:"🐾", bg:"#FFF3E0",
     desc:"Türkiye'nin en büyük hayvan hakları federasyonu. Sokak hayvanlarının korunması ve mevzuat değişikliği için mücadele ediyor.",
-    cats:["hayvan"], kuruluş:2006, url:"https://www.haytap.org", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["hayvan"], kuruluş:2006, url:"https://www.haytap.org", domain:"haytap.org", vergi:false, duzenli:true, uluslararasi:false },
   { id:16, name:"Yük Hayvanlarını Koruma ve Kurtarma Derneği (YHKKD)", short:"YHKKD", icon:"🐴", bg:"#FFF3E0",
     desc:"Katır, eşek ve at gibi yük hayvanlarının korunması için mücadele eden uzmanlaşmış bir dernek.",
-    cats:["hayvan"], kuruluş:2007, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+    cats:["hayvan"], kuruluş:2007, url:"#", domain:null, vergi:false, duzenli:false, uluslararasi:false },
   { id:17, name:"Patileri Koruma Derneği", short:"PKD", icon:"🐕", bg:"#FFF3E0",
     desc:"Sokak hayvanlarının tedavisi, kısırlaştırılması ve adoptasyonu konularında gönüllü ağlarıyla çalışan dernek.",
-    cats:["hayvan"], kuruluş:2010, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["hayvan"], kuruluş:2010, url:"#", domain:null, vergi:false, duzenli:true, uluslararasi:false },
 
   // İNSANİ YARDIM
   { id:18, name:"Kızılay", short:"Kızılay", icon:"🔴", bg:"#FFEBEE",
     desc:"Türkiye'nin en köklü insani yardım kuruluşu. Afet, kan bağışı ve sosyal yardım alanlarında 140+ yıldır faaliyet gösteriyor.",
-    cats:["insani","afet"], kuruluş:1868, url:"https://www.kizilay.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+    cats:["insani","afet"], kuruluş:1868, url:"https://www.kizilay.org.tr", domain:"kizilay.org.tr", vergi:true, duzenli:true, uluslararasi:true },
   { id:19, name:"İHH İnsani Yardım Vakfı", short:"İHH", icon:"🕌", bg:"#FFEBEE",
     desc:"Dünyada 120'den fazla ülkede insani yardım projeleri yürüten Türkiye merkezli uluslararası vakıf.",
-    cats:["insani"], kuruluş:1992, url:"https://www.ihh.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+    cats:["insani"], kuruluş:1992, url:"https://www.ihh.org.tr", domain:"ihh.org.tr", vergi:true, duzenli:true, uluslararasi:true },
   { id:20, name:"Kimse Yok Mu (Deniz Feneri)", short:"KYM", icon:"🌊", bg:"#FFEBEE",
     desc:"Yurt içi ve yurt dışında yoksul ailelere gıda, sağlık ve eğitim yardımı ulaştıran köklü insani yardım kuruluşu.",
-    cats:["insani"], kuruluş:2002, url:"https://www.denizyildizi.org", vergi:true, duzenli:true, uluslararasi:true },
+    cats:["insani"], kuruluş:2002, url:"https://www.denizyildizi.org", domain:"denizyildizi.org", vergi:true, duzenli:true, uluslararasi:true },
   { id:21, name:"Yardımeli Derneği", short:"Yardımeli", icon:"🤝", bg:"#FFEBEE",
     desc:"Suriyeli mülteciler başta olmak üzere dezavantajlı gruplara gıda ve barınma yardımı sağlayan sivil girişim.",
-    cats:["insani"], kuruluş:2012, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["insani"], kuruluş:2012, url:"#", domain:null, vergi:false, duzenli:true, uluslararasi:false },
   { id:22, name:"Hayata Destek Derneği", short:"HD", icon:"🏕️", bg:"#FFEBEE",
     desc:"Yerinden edilmiş kişilere ve mültecilere insani yardım sağlayan, bağımsız Türk sivil toplum kuruluşu.",
-    cats:["insani","afet"], kuruluş:2013, url:"https://www.hayatadestek.org", vergi:false, duzenli:true, uluslararasi:true },
+    cats:["insani","afet"], kuruluş:2013, url:"https://www.hayatadestek.org", domain:"hayatadestek.org", vergi:false, duzenli:true, uluslararasi:true },
 
   // ÇOCUK
   { id:23, name:"UNICEF Türkiye", short:"UNICEF TR", icon:"👶", bg:"#E1F5FE",
     desc:"Çocuk hakları, beslenme, eğitim ve koruma alanlarında Türkiye'deki çalışmalarını yürüten BM kuruluşu.",
-    cats:["çocuk"], kuruluş:1948, url:"https://www.unicef.org/turkey", vergi:false, duzenli:true, uluslararasi:true },
+    cats:["çocuk"], kuruluş:1948, url:"https://www.unicef.org/turkey", domain:"unicef.org", vergi:false, duzenli:true, uluslararasi:true },
   { id:24, name:"SOS Çocukköyü Türkiye Derneği", short:"SOS", icon:"🏡", bg:"#E1F5FE",
     desc:"Aile ortamından yoksun kalmış çocuklara kalıcı aile ortamı sağlayan köklü uluslararası kuruluşun Türkiye kolu.",
-    cats:["çocuk"], kuruluş:1959, url:"https://www.soscocukkoy.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+    cats:["çocuk"], kuruluş:1959, url:"https://www.soscocukkoy.org.tr", domain:"soscocukkoy.org.tr", vergi:true, duzenli:true, uluslararasi:true },
   { id:25, name:"Çocuk Vakfı", short:"ÇV", icon:"🎈", bg:"#E1F5FE",
     desc:"Çocukların kültürel, sanatsal ve sosyal gelişimine katkı sağlayan projeler yürüten Türkiye vakfı.",
-    cats:["çocuk","kültür"], kuruluş:1990, url:"https://www.cocukvakfi.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["çocuk","kültür"], kuruluş:1990, url:"https://www.cocukvakfi.org.tr", domain:"cocukvakfi.org.tr", vergi:true, duzenli:true, uluslararasi:false },
   { id:26, name:"INSAN International", short:"INSAN", icon:"🌱", bg:"#E1F5FE",
     desc:"Türkiye'nin ilk 1'e 1 çocuk sponsorluğu portalı. Bağışların hangi çocuğa gittiğini şeffaf şekilde takip edebiliyorsunuz.",
-    cats:["çocuk","eğitim"], kuruluş:2010, url:"https://www.insaninternational.org", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["çocuk","eğitim"], kuruluş:2010, url:"https://www.insaninternational.org", domain:"insaninternational.org", vergi:false, duzenli:true, uluslararasi:false },
 
   // ENGELLİ
   { id:27, name:"Türkiye Sakatlar Derneği", short:"TSD", icon:"♿", bg:"#EDE7F6",
     desc:"Engelli bireylerin sosyal ve ekonomik yaşama katılımını destekleyen en köklü engelli hakları derneği.",
-    cats:["engelli"], kuruluş:1945, url:"https://www.tsd.org.tr", vergi:true, duzenli:false, uluslararasi:false },
+    cats:["engelli"], kuruluş:1945, url:"https://www.tsd.org.tr", domain:"tsd.org.tr", vergi:true, duzenli:false, uluslararasi:false },
   { id:28, name:"Tohum Otizm Vakfı", short:"Tohum", icon:"🌼", bg:"#EDE7F6",
     desc:"Otizm spektrum bozukluğu olan bireylerin eğitim, istihdam ve sosyal yaşama katılımını destekleyen uzmanlaşmış vakıf.",
-    cats:["engelli","çocuk"], kuruluş:2004, url:"https://www.tohumotizm.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["engelli","çocuk"], kuruluş:2004, url:"https://www.tohumotizm.org.tr", domain:"tohumotizm.org.tr", vergi:true, duzenli:true, uluslararasi:false },
   { id:29, name:"Görme Engelliler Derneği", short:"GED", icon:"👁️", bg:"#EDE7F6",
     desc:"Görme engelli bireylerin eğitim, istihdam ve bağımsız yaşam becerilerini geliştirmelerine destek olan dernek.",
-    cats:["engelli"], kuruluş:1960, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+    cats:["engelli"], kuruluş:1960, url:"#", domain:null, vergi:false, duzenli:false, uluslararasi:false },
   { id:30, name:"Türkiye İşitme Engelliler Derneği", short:"TİED", icon:"👂", bg:"#EDE7F6",
     desc:"İşitme engellilerin sosyal hayata aktif katılımını hedefleyen ve işaret dili eğitimi veren köklü dernek.",
-    cats:["engelli"], kuruluş:1955, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+    cats:["engelli"], kuruluş:1955, url:"#", domain:null, vergi:false, duzenli:false, uluslararasi:false },
 
   // AFET
   { id:31, name:"AKUT Arama Kurtarma Derneği", short:"AKUT", icon:"🆘", bg:"#FBE9E7",
     desc:"Doğal afetlerde arama kurtarma operasyonları yürüten gönüllü kuruluş. 1999 depreminden bu yana binlerce hayat kurtardı.",
-    cats:["afet"], kuruluş:1997, url:"https://www.akut.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+    cats:["afet"], kuruluş:1997, url:"https://www.akut.org.tr", domain:"akut.org.tr", vergi:true, duzenli:true, uluslararasi:false },
   { id:32, name:"AFAD Destek Vakfı", short:"AFAD Vakfı", icon:"🏚️", bg:"#FBE9E7",
     desc:"Afet ve Acil Durum Yönetimi Başkanlığı'na bağlı vakıf. Afet mağdurlarına anlık destek sağlıyor.",
-    cats:["afet","insani"], kuruluş:2013, url:"https://www.afad.gov.tr", vergi:true, duzenli:false, uluslararasi:false },
+    cats:["afet","insani"], kuruluş:2013, url:"https://www.afad.gov.tr", domain:"afad.gov.tr", vergi:true, duzenli:false, uluslararasi:false },
   { id:33, name:"Deprem Sonrası İyileşme Platformu (DESİP)", short:"DESİP", icon:"🏗️", bg:"#FBE9E7",
     desc:"Deprem bölgelerinde uzun vadeli iyileşme ve yeniden yapılanma süreçlerine odaklanan sivil girişim.",
-    cats:["afet"], kuruluş:2023, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["afet"], kuruluş:2023, url:"#", domain:null, vergi:false, duzenli:true, uluslararasi:false },
 
   // KADIN
   { id:34, name:"Mor Çatı Kadın Sığınağı Vakfı", short:"Mor Çatı", icon:"🏠", bg:"#FCE4EC",
     desc:"Aile içi şiddete maruz kalan kadınlara sığınak ve hukuki destek sağlayan öncü feminist vakıf.",
-    cats:["kadın"], kuruluş:1990, url:"https://www.morcati.org.tr", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["kadın"], kuruluş:1990, url:"https://www.morcati.org.tr", domain:"morcati.org.tr", vergi:false, duzenli:true, uluslararasi:false },
   { id:35, name:"KADİM — Kadın Dayanışma Merkezi", short:"KADİM", icon:"💜", bg:"#FCE4EC",
     desc:"Kadınların ekonomik güçlenmesi ve istihdamı üzerine projeler yürüten sivil toplum kuruluşu.",
-    cats:["kadın"], kuruluş:2008, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+    cats:["kadın"], kuruluş:2008, url:"#", domain:null, vergi:false, duzenli:false, uluslararasi:false },
   { id:36, name:"Hayat Kadın Derneği", short:"Hayat", icon:"🌸", bg:"#FCE4EC",
     desc:"Ticaret hayatından çıkmak isteyen kadınlara rehabilitasyon, eğitim ve hukuki destek veren özel amaçlı dernek.",
-    cats:["kadın"], kuruluş:2005, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+    cats:["kadın"], kuruluş:2005, url:"#", domain:null, vergi:false, duzenli:true, uluslararasi:false },
 
   // KÜLTÜR
   { id:37, name:"Türkiye Kültür Vakfı (TKV)", short:"TKV", icon:"🏛️", bg:"#EFEBE9",
     desc:"Türk kültürünü ve sanatını yurt içi ve yurt dışında yaşatmak ve geliştirmek amacıyla faaliyet gösteren vakıf.",
-    cats:["kültür"], kuruluş:2003, url:"https://www.turkiyekulturvakfi.org.tr", vergi:true, duzenli:false, uluslararasi:true },
+    cats:["kültür"], kuruluş:2003, url:"https://www.turkiyekulturvakfi.org.tr", domain:"turkiyekulturvakfi.org.tr", vergi:true, duzenli:false, uluslararasi:true },
   { id:38, name:"İstanbul Kültür Sanat Vakfı (İKSV)", short:"İKSV", icon:"🎭", bg:"#EFEBE9",
     desc:"İstanbul Film, Müzik, Caz ve Bienal festivallerini düzenleyen Türkiye'nin en prestijli kültür sanat vakfı.",
-    cats:["kültür"], kuruluş:1973, url:"https://www.iksv.org", vergi:true, duzenli:false, uluslararasi:false },
+    cats:["kültür"], kuruluş:1973, url:"https://www.iksv.org", domain:"iksv.org", vergi:true, duzenli:false, uluslararasi:false },
   { id:39, name:"Anadolu Kültür", short:"AK", icon:"🎨", bg:"#EFEBE9",
     desc:"Barış ve kültürlerarası diyalog projelerine odaklanan, Türkiye ve Ermenistan arasında köprü kuran kültür kuruluşu.",
-    cats:["kültür"], kuruluş:2002, url:"https://www.anadolukultur.org", vergi:false, duzenli:false, uluslararasi:true },
+    cats:["kültür"], kuruluş:2002, url:"https://www.anadolukultur.org", domain:"anadolukultur.org", vergi:false, duzenli:false, uluslararasi:true },
   { id:40, name:"Türk Müzik Vakfı", short:"TMV", icon:"🎵", bg:"#EFEBE9",
     desc:"Türk müziğinin araştırılması, korunması ve yeni nesillere aktarılması için burs ve projeler yürüten vakıf.",
-    cats:["kültür","eğitim"], kuruluş:1990, url:"#", vergi:true, duzenli:false, uluslararasi:false },
+    cats:["kültür","eğitim"], kuruluş:1990, url:"#", domain:null, vergi:true, duzenli:false, uluslararasi:false },
 ];
 
 // TAG COLOR MAPPING
@@ -698,9 +708,17 @@ function renderCards() {
     const btnLabel = o.url && o.url !== "#" ? "Bağış Yap" : "Yakında";
     const btnHref = o.url && o.url !== "#" ? o.url : "javascript:void(0)";
 
+    const iconHtml = o.domain
+      ? `<img src="https://www.google.com/s2/favicons?domain=${o.domain}&sz=64"
+              alt="${o.short} logo"
+              style="width:32px;height:32px;object-fit:contain;"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+         <span class="icon-fallback" style="display:none">${o.icon}</span>`
+      : `<span class="icon-fallback">${o.icon}</span>`;
+
     return `<div class="card">
       <div class="card-header">
-        <div class="card-icon" style="background:${o.bg}">${o.icon}</div>
+        <div class="card-icon" style="background:${o.bg}">${iconHtml}</div>
         <div>
           <div class="card-name">${o.name}</div>
           <div class="card-subtitle">Kuruluş: ${o.kuruluş}${o.uluslararasi ? " · Uluslararası" : ""}</div>
