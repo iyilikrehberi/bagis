@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İyilik Rehberi — Türkiye Bağış Platformu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F5F0;
+    --surface: #FFFFFF;
+    --surface-2: #F0EDE6;
+    --text: #1A1714;
+    --text-muted: #6B6560;
+    --text-light: #A09990;
+    --border: #E2DDD6;
+    --accent: #2D5016;
+    --accent-light: #EDF3E8;
+    --accent-mid: #4A7A28;
+    --tag-eğitim: #1A3A6B; --tag-eğitim-bg: #E8EEF8;
+    --tag-sağlık: #7B1FA2; --tag-sağlık-bg: #F3E8FB;
+    --tag-çevre: #1B5E20; --tag-çevre-bg: #E8F5E9;
+    --tag-hayvan: #E65100; --tag-hayvan-bg: #FFF3E0;
+    --tag-insani: #B71C1C; --tag-insani-bg: #FFEBEE;
+    --tag-çocuk: #0277BD; --tag-çocuk-bg: #E1F5FE;
+    --tag-engelli: #4527A0; --tag-engelli-bg: #EDE7F6;
+    --tag-afet: #E65100; --tag-afet-bg: #FBE9E7;
+    --tag-kadın: #C62828; --tag-kadın-bg: #FCE4EC;
+    --tag-kültür: #4E342E; --tag-kültür-bg: #EFEBE9;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--accent);
+    color: white;
+    padding: 0 2rem;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem 0 2rem;
+  }
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .logo-area h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.4rem;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: #E8F5E2;
+  }
+  .logo-area p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+  .stats-row {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  .stat { text-align: left; }
+  .stat-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    color: #C5E1A5;
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* SEARCH BAR */
+  .search-section {
+    background: var(--accent);
+    padding: 0 2rem 2rem;
+  }
+  .search-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .search-box {
+    position: relative;
+    max-width: 560px;
+  }
+  .search-box svg {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.5);
+    pointer-events: none;
+  }
+  .search-box input {
+    width: 100%;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 12px 16px 12px 44px;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    outline: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .search-box input::placeholder { color: rgba(255,255,255,0.45); }
+  .search-box input:focus {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.4);
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: sticky;
+    top: 1.5rem;
+  }
+  .sidebar-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+  }
+  .filter-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 7px 10px;
+    border-radius: 7px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--text-muted);
+    text-align: left;
+    transition: background 0.15s, color 0.15s;
+    margin-bottom: 2px;
+  }
+  .filter-btn:hover { background: var(--bg); color: var(--text); }
+  .filter-btn.active {
+    background: var(--accent-light);
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .filter-btn .count {
+    font-size: 12px;
+    background: var(--surface-2);
+    padding: 1px 7px;
+    border-radius: 20px;
+    color: var(--text-light);
+    min-width: 24px;
+    text-align: center;
+  }
+  .filter-btn.active .count {
+    background: rgba(45, 80, 22, 0.15);
+    color: var(--accent);
+  }
+
+  /* CONTENT AREA */
+  .content {}
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .result-info {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .result-info strong { color: var(--text); font-weight: 500; }
+  .sort-select {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    outline: none;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+    cursor: default;
+  }
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--text-light);
+    margin-top: 2px;
+  }
+  .card-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.55;
+    margin-bottom: 12px;
+    flex: 1;
+  }
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+    text-transform: capitalize;
+  }
+
+  .card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+    gap: 8px;
+  }
+  .verified-badge {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #2E7D32;
+    font-weight: 500;
+  }
+  .verified-badge svg { flex-shrink: 0; }
+
+  .donate-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+  }
+  .donate-btn:hover { background: var(--accent-mid); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--text-muted);
+  }
+  .empty-state .emoji { font-size: 3rem; margin-bottom: 1rem; }
+  .empty-state h3 { font-size: 1.1rem; color: var(--text); margin-bottom: 0.5rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-light);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 720px) {
+    .main { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
+    .stats-row { gap: 1rem; flex-wrap: wrap; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .logo-area h1 { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="logo-area">
+        <h1>İyilik Rehberi</h1>
+        <p>Türkiye'nin güvenilir bağış kuruluşları — tek platformda</p>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat">
+        <div class="stat-number" id="stat-total">40</div>
+        <div class="stat-label">Kuruluş</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">10</div>
+        <div class="stat-label">Kategori</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">%100</div>
+        <div class="stat-label">Resmi Onaylı</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="search-section">
+  <div class="search-inner">
+    <div class="search-box">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+      </svg>
+      <input type="text" id="search-input" placeholder="Kuruluş, kategori veya anahtar kelime ara…">
+    </div>
+  </div>
+</div>
+
+<div class="main">
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Kategori</div>
+      <button class="filter-btn active" data-cat="tümü">Tümü <span class="count" id="cnt-tümü">40</span></button>
+      <button class="filter-btn" data-cat="eğitim">📚 Eğitim <span class="count" id="cnt-eğitim">0</span></button>
+      <button class="filter-btn" data-cat="sağlık">🏥 Sağlık <span class="count" id="cnt-sağlık">0</span></button>
+      <button class="filter-btn" data-cat="çevre">🌿 Çevre <span class="count" id="cnt-çevre">0</span></button>
+      <button class="filter-btn" data-cat="hayvan">🐾 Hayvan <span class="count" id="cnt-hayvan">0</span></button>
+      <button class="filter-btn" data-cat="insani">❤️ İnsani Yardım <span class="count" id="cnt-insani">0</span></button>
+      <button class="filter-btn" data-cat="çocuk">👧 Çocuk <span class="count" id="cnt-çocuk">0</span></button>
+      <button class="filter-btn" data-cat="engelli">♿ Engelli <span class="count" id="cnt-engelli">0</span></button>
+      <button class="filter-btn" data-cat="afet">🆘 Afet <span class="count" id="cnt-afet">0</span></button>
+      <button class="filter-btn" data-cat="kadın">👩 Kadın <span class="count" id="cnt-kadın">0</span></button>
+      <button class="filter-btn" data-cat="kültür">🏛 Kültür &amp; Sanat <span class="count" id="cnt-kültür">0</span></button>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Vergi Avantajı</div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted);cursor:pointer;">
+        <input type="checkbox" id="filter-vergi" style="accent-color:var(--accent);width:15px;height:15px;">
+        Vergi indirimi var
+      </label>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Bağış Türü</div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted);cursor:pointer;margin-bottom:6px;">
+        <input type="checkbox" id="filter-duzenli" style="accent-color:var(--accent);width:15px;height:15px;">
+        Düzenli bağış
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-muted);cursor:pointer;">
+        <input type="checkbox" id="filter-uluslararasi" style="accent-color:var(--accent);width:15px;height:15px;">
+        Uluslararası faaliyet
+      </label>
+    </div>
+  </aside>
+
+  <main class="content">
+    <div class="toolbar">
+      <div class="result-info"><strong id="result-count">40</strong> kuruluş gösteriliyor</div>
+      <select class="sort-select" id="sort-select">
+        <option value="ad">Ada göre (A–Z)</option>
+        <option value="yeni">En yeni</option>
+        <option value="köklü">En köklü</option>
+      </select>
+    </div>
+    <div class="cards-grid" id="cards-grid"></div>
+  </main>
+</div>
+
+<footer>
+  Bu platform bilgilendirme amaçlıdır. Bağış yapmadan önce kuruluşun resmi sitesini ziyaret edin. •
+  <a href="mailto:">Yeni kuruluş öner</a>
+</footer>
+
+<script>
+const ORGS = [
+  // EĞİTİM
+  { id:1, name:"Türkiye Eğitim Gönüllüleri Vakfı (TEGV)", short:"TEGV", icon:"📚", bg:"#E8EEF8",
+    desc:"22 yıldır eğitim olanaklarının kısıtlı olduğu bölgelerde 2 milyondan fazla çocuğa destek veriyor. Gönüllülük temelli model.",
+    cats:["eğitim","çocuk"], kuruluş:1995, url:"https://www.tegv.org", vergi:true, duzenli:true, uluslararasi:false },
+  { id:2, name:"Türk Eğitim Vakfı (TEV)", short:"TEV", icon:"🎓", bg:"#E8EEF8",
+    desc:"Maddi desteğe ihtiyaç duyan lise, üniversite ve doktora öğrencilerine burs sağlıyor. Türkiye'nin en köklü eğitim vakıflarından.",
+    cats:["eğitim"], kuruluş:1967, url:"https://www.tev.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+  { id:3, name:"Darüşşafaka Cemiyeti", short:"Darüşşafaka", icon:"🏫", bg:"#E8EEF8",
+    desc:"Yetim ve yoksul çocukları yatılı olarak okutan köklü eğitim kurumu. 1863'ten bu yana kesintisiz faaliyet gösteriyor.",
+    cats:["eğitim","çocuk"], kuruluş:1863, url:"https://www.darussafaka.org", vergi:true, duzenli:true, uluslararasi:false },
+  { id:4, name:"Eğitimde İyilik Vakfı", short:"EİV", icon:"✏️", bg:"#E8EEF8",
+    desc:"Kırsal bölgedeki çocukların eğitime erişimini kolaylaştırmak amacıyla köy okullarına destek veriyor.",
+    cats:["eğitim","çocuk"], kuruluş:2015, url:"https://www.egitimdeiyilik.org", vergi:true, duzenli:true, uluslararasi:false },
+  { id:5, name:"Umut Çocukları Derneği", short:"UÇD", icon:"🌟", bg:"#E1F5FE",
+    desc:"Sokakta yaşayan ve çalışmak zorunda kalan çocukları eğitime kazandırmaya çalışan sivil toplum kuruluşu.",
+    cats:["çocuk","eğitim"], kuruluş:2000, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+
+  // SAĞLIK
+  { id:6, name:"LÖSEMİ ile Savaş Vakfı (LÖSEV)", short:"LÖSEV", icon:"🩺", bg:"#F3E8FB",
+    desc:"Lösemili ve kan hastası çocukların sağlık, eğitim ve tüm ihtiyaçlarını karşılıyor. Düzenli bağışla hayat kurtarıyorsunuz.",
+    cats:["sağlık","çocuk"], kuruluş:1998, url:"https://www.losev.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+  { id:7, name:"Türkiye Kanser Araştırma ve Savaş Kurumu (TKSAV)", short:"TKSAV", icon:"🎗️", bg:"#F3E8FB",
+    desc:"Kanser araştırmalarını destekleyen ve kanser hastalarına ekonomik destek sağlayan köklü bir vakıf.",
+    cats:["sağlık"], kuruluş:1965, url:"https://www.tksav.org", vergi:true, duzenli:true, uluslararasi:false },
+  { id:8, name:"Sağlık Gönüllüleri Derneği", short:"SGD", icon:"💊", bg:"#F3E8FB",
+    desc:"Sağlık hizmetlerine erişimi kısıtlı kesimlere gönüllü sağlık desteği sağlıyor. Mobil klinik projeleri yürütüyor.",
+    cats:["sağlık"], kuruluş:2003, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+  { id:9, name:"Alzheimer Derneği", short:"ADA TR", icon:"🧠", bg:"#F3E8FB",
+    desc:"Alzheimer hastası bireylerin ve ailelerinin hayatını kolaylaştırmak için destek programları yürüten uzmanlaşmış dernek.",
+    cats:["sağlık","engelli"], kuruluş:2003, url:"https://www.alzheimerdernegi.org.tr", vergi:false, duzenli:false, uluslararasi:false },
+  { id:10, name:"Türkiye Diyabet Vakfı (TDV)", short:"TDV", icon:"🩸", bg:"#F3E8FB",
+    desc:"Diyabet hastalarına destek ve farkındalık çalışmaları yürüten, düzenli bağış imkânı sunan köklü bir vakıf.",
+    cats:["sağlık"], kuruluş:1991, url:"https://www.turkiyediyabetvakfi.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+
+  // ÇEVRE
+  { id:11, name:"Doğa Derneği", short:"DD", icon:"🦉", bg:"#E8F5E9",
+    desc:"Türkiye'nin biyolojik çeşitliğini koruma ve sürdürülebilir doğa politikaları oluşturma üzerine çalışan öncü STK.",
+    cats:["çevre"], kuruluş:2002, url:"https://www.dogadernegi.org", vergi:false, duzenli:true, uluslararasi:true },
+  { id:12, name:"WWF Türkiye", short:"WWF-TR", icon:"🐼", bg:"#E8F5E9",
+    desc:"Dünya Doğayı Koruma Vakfı'nın Türkiye kolu. Nesli tehlike altındaki türler ve ekosistem koruma projeleri yürütüyor.",
+    cats:["çevre","hayvan"], kuruluş:1996, url:"https://www.wwf.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+  { id:13, name:"Tema Vakfı", short:"TEMA", icon:"🌳", bg:"#E8F5E9",
+    desc:"Türkiye'nin en büyük çevre vakıflarından biri. Erozyonla mücadele, ağaçlandırma ve ekolojik tarım alanlarında faaliyet gösteriyor.",
+    cats:["çevre"], kuruluş:1992, url:"https://www.tema.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+  { id:14, name:"Greenpeace Akdeniz", short:"GP Akdeniz", icon:"⚓", bg:"#E8F5E9",
+    desc:"Çevre felaketlerine karşı kampanyalar yürüten uluslararası örgütün Türkiye ve Akdeniz bölgesi temsilciliği.",
+    cats:["çevre"], kuruluş:2000, url:"https://www.greenpeace.org/turkey", vergi:false, duzenli:true, uluslararasi:true },
+
+  // HAYVAN
+  { id:15, name:"Haytap (Hayvan Hakları Federasyonu)", short:"HAYTAP", icon:"🐾", bg:"#FFF3E0",
+    desc:"Türkiye'nin en büyük hayvan hakları federasyonu. Sokak hayvanlarının korunması ve mevzuat değişikliği için mücadele ediyor.",
+    cats:["hayvan"], kuruluş:2006, url:"https://www.haytap.org", vergi:false, duzenli:true, uluslararasi:false },
+  { id:16, name:"Yük Hayvanlarını Koruma ve Kurtarma Derneği (YHKKD)", short:"YHKKD", icon:"🐴", bg:"#FFF3E0",
+    desc:"Katır, eşek ve at gibi yük hayvanlarının korunması için mücadele eden uzmanlaşmış bir dernek.",
+    cats:["hayvan"], kuruluş:2007, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+  { id:17, name:"Patileri Koruma Derneği", short:"PKD", icon:"🐕", bg:"#FFF3E0",
+    desc:"Sokak hayvanlarının tedavisi, kısırlaştırılması ve adoptasyonu konularında gönüllü ağlarıyla çalışan dernek.",
+    cats:["hayvan"], kuruluş:2010, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+
+  // İNSANİ YARDIM
+  { id:18, name:"Kızılay", short:"Kızılay", icon:"🔴", bg:"#FFEBEE",
+    desc:"Türkiye'nin en köklü insani yardım kuruluşu. Afet, kan bağışı ve sosyal yardım alanlarında 140+ yıldır faaliyet gösteriyor.",
+    cats:["insani","afet"], kuruluş:1868, url:"https://www.kizilay.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+  { id:19, name:"İHH İnsani Yardım Vakfı", short:"İHH", icon:"🕌", bg:"#FFEBEE",
+    desc:"Dünyada 120'den fazla ülkede insani yardım projeleri yürüten Türkiye merkezli uluslararası vakıf.",
+    cats:["insani"], kuruluş:1992, url:"https://www.ihh.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+  { id:20, name:"Kimse Yok Mu (Deniz Feneri)", short:"KYM", icon:"🌊", bg:"#FFEBEE",
+    desc:"Yurt içi ve yurt dışında yoksul ailelere gıda, sağlık ve eğitim yardımı ulaştıran köklü insani yardım kuruluşu.",
+    cats:["insani"], kuruluş:2002, url:"https://www.denizyildizi.org", vergi:true, duzenli:true, uluslararasi:true },
+  { id:21, name:"Yardımeli Derneği", short:"Yardımeli", icon:"🤝", bg:"#FFEBEE",
+    desc:"Suriyeli mülteciler başta olmak üzere dezavantajlı gruplara gıda ve barınma yardımı sağlayan sivil girişim.",
+    cats:["insani"], kuruluş:2012, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+  { id:22, name:"Hayata Destek Derneği", short:"HD", icon:"🏕️", bg:"#FFEBEE",
+    desc:"Yerinden edilmiş kişilere ve mültecilere insani yardım sağlayan, bağımsız Türk sivil toplum kuruluşu.",
+    cats:["insani","afet"], kuruluş:2013, url:"https://www.hayatadestek.org", vergi:false, duzenli:true, uluslararasi:true },
+
+  // ÇOCUK
+  { id:23, name:"UNICEF Türkiye", short:"UNICEF TR", icon:"👶", bg:"#E1F5FE",
+    desc:"Çocuk hakları, beslenme, eğitim ve koruma alanlarında Türkiye'deki çalışmalarını yürüten BM kuruluşu.",
+    cats:["çocuk"], kuruluş:1948, url:"https://www.unicef.org/turkey", vergi:false, duzenli:true, uluslararasi:true },
+  { id:24, name:"SOS Çocukköyü Türkiye Derneği", short:"SOS", icon:"🏡", bg:"#E1F5FE",
+    desc:"Aile ortamından yoksun kalmış çocuklara kalıcı aile ortamı sağlayan köklü uluslararası kuruluşun Türkiye kolu.",
+    cats:["çocuk"], kuruluş:1959, url:"https://www.soscocukkoy.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+  { id:25, name:"Çocuk Vakfı", short:"ÇV", icon:"🎈", bg:"#E1F5FE",
+    desc:"Çocukların kültürel, sanatsal ve sosyal gelişimine katkı sağlayan projeler yürüten Türkiye vakfı.",
+    cats:["çocuk","kültür"], kuruluş:1990, url:"https://www.cocukvakfi.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+  { id:26, name:"INSAN International", short:"INSAN", icon:"🌱", bg:"#E1F5FE",
+    desc:"Türkiye'nin ilk 1'e 1 çocuk sponsorluğu portalı. Bağışların hangi çocuğa gittiğini şeffaf şekilde takip edebiliyorsunuz.",
+    cats:["çocuk","eğitim"], kuruluş:2010, url:"https://www.insaninternational.org", vergi:false, duzenli:true, uluslararasi:false },
+
+  // ENGELLİ
+  { id:27, name:"Türkiye Sakatlar Derneği", short:"TSD", icon:"♿", bg:"#EDE7F6",
+    desc:"Engelli bireylerin sosyal ve ekonomik yaşama katılımını destekleyen en köklü engelli hakları derneği.",
+    cats:["engelli"], kuruluş:1945, url:"https://www.tsd.org.tr", vergi:true, duzenli:false, uluslararasi:false },
+  { id:28, name:"Tohum Otizm Vakfı", short:"Tohum", icon:"🌼", bg:"#EDE7F6",
+    desc:"Otizm spektrum bozukluğu olan bireylerin eğitim, istihdam ve sosyal yaşama katılımını destekleyen uzmanlaşmış vakıf.",
+    cats:["engelli","çocuk"], kuruluş:2004, url:"https://www.tohumotizm.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+  { id:29, name:"Görme Engelliler Derneği", short:"GED", icon:"👁️", bg:"#EDE7F6",
+    desc:"Görme engelli bireylerin eğitim, istihdam ve bağımsız yaşam becerilerini geliştirmelerine destek olan dernek.",
+    cats:["engelli"], kuruluş:1960, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+  { id:30, name:"Türkiye İşitme Engelliler Derneği", short:"TİED", icon:"👂", bg:"#EDE7F6",
+    desc:"İşitme engellilerin sosyal hayata aktif katılımını hedefleyen ve işaret dili eğitimi veren köklü dernek.",
+    cats:["engelli"], kuruluş:1955, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+
+  // AFET
+  { id:31, name:"AKUT Arama Kurtarma Derneği", short:"AKUT", icon:"🆘", bg:"#FBE9E7",
+    desc:"Doğal afetlerde arama kurtarma operasyonları yürüten gönüllü kuruluş. 1999 depreminden bu yana binlerce hayat kurtardı.",
+    cats:["afet"], kuruluş:1997, url:"https://www.akut.org.tr", vergi:true, duzenli:true, uluslararasi:false },
+  { id:32, name:"AFAD Destek Vakfı", short:"AFAD Vakfı", icon:"🏚️", bg:"#FBE9E7",
+    desc:"Afet ve Acil Durum Yönetimi Başkanlığı'na bağlı vakıf. Afet mağdurlarına anlık destek sağlıyor.",
+    cats:["afet","insani"], kuruluş:2013, url:"https://www.afad.gov.tr", vergi:true, duzenli:false, uluslararasi:false },
+  { id:33, name:"Deprem Sonrası İyileşme Platformu (DESİP)", short:"DESİP", icon:"🏗️", bg:"#FBE9E7",
+    desc:"Deprem bölgelerinde uzun vadeli iyileşme ve yeniden yapılanma süreçlerine odaklanan sivil girişim.",
+    cats:["afet"], kuruluş:2023, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+
+  // KADIN
+  { id:34, name:"Mor Çatı Kadın Sığınağı Vakfı", short:"Mor Çatı", icon:"🏠", bg:"#FCE4EC",
+    desc:"Aile içi şiddete maruz kalan kadınlara sığınak ve hukuki destek sağlayan öncü feminist vakıf.",
+    cats:["kadın"], kuruluş:1990, url:"https://www.morcati.org.tr", vergi:false, duzenli:true, uluslararasi:false },
+  { id:35, name:"KADİM — Kadın Dayanışma Merkezi", short:"KADİM", icon:"💜", bg:"#FCE4EC",
+    desc:"Kadınların ekonomik güçlenmesi ve istihdamı üzerine projeler yürüten sivil toplum kuruluşu.",
+    cats:["kadın"], kuruluş:2008, url:"#", vergi:false, duzenli:false, uluslararasi:false },
+  { id:36, name:"Hayat Kadın Derneği", short:"Hayat", icon:"🌸", bg:"#FCE4EC",
+    desc:"Ticaret hayatından çıkmak isteyen kadınlara rehabilitasyon, eğitim ve hukuki destek veren özel amaçlı dernek.",
+    cats:["kadın"], kuruluş:2005, url:"#", vergi:false, duzenli:true, uluslararasi:false },
+
+  // KÜLTÜR
+  { id:37, name:"Türkiye Kültür Vakfı (TKV)", short:"TKV", icon:"🏛️", bg:"#EFEBE9",
+    desc:"Türk kültürünü ve sanatını yurt içi ve yurt dışında yaşatmak ve geliştirmek amacıyla faaliyet gösteren vakıf.",
+    cats:["kültür"], kuruluş:2003, url:"https://www.turkiyekulturvakfi.org.tr", vergi:true, duzenli:false, uluslararasi:true },
+  { id:38, name:"İstanbul Kültür Sanat Vakfı (İKSV)", short:"İKSV", icon:"🎭", bg:"#EFEBE9",
+    desc:"İstanbul Film, Müzik, Caz ve Bienal festivallerini düzenleyen Türkiye'nin en prestijli kültür sanat vakfı.",
+    cats:["kültür"], kuruluş:1973, url:"https://www.iksv.org", vergi:true, duzenli:false, uluslararasi:false },
+  { id:39, name:"Anadolu Kültür", short:"AK", icon:"🎨", bg:"#EFEBE9",
+    desc:"Barış ve kültürlerarası diyalog projelerine odaklanan, Türkiye ve Ermenistan arasında köprü kuran kültür kuruluşu.",
+    cats:["kültür"], kuruluş:2002, url:"https://www.anadolukultur.org", vergi:false, duzenli:false, uluslararasi:true },
+  { id:40, name:"Türk Müzik Vakfı", short:"TMV", icon:"🎵", bg:"#EFEBE9",
+    desc:"Türk müziğinin araştırılması, korunması ve yeni nesillere aktarılması için burs ve projeler yürüten vakıf.",
+    cats:["kültür","eğitim"], kuruluş:1990, url:"#", vergi:true, duzenli:false, uluslararasi:false },
+];
+
+// TAG COLOR MAPPING
+const CAT_COLORS = {
+  eğitim:   { bg:"#E8EEF8", color:"#1A3A6B" },
+  sağlık:   { bg:"#F3E8FB", color:"#7B1FA2" },
+  çevre:    { bg:"#E8F5E9", color:"#1B5E20" },
+  hayvan:   { bg:"#FFF3E0", color:"#E65100" },
+  insani:   { bg:"#FFEBEE", color:"#B71C1C" },
+  çocuk:    { bg:"#E1F5FE", color:"#0277BD" },
+  engelli:  { bg:"#EDE7F6", color:"#4527A0" },
+  afet:     { bg:"#FBE9E7", color:"#BF360C" },
+  kadın:    { bg:"#FCE4EC", color:"#C62828" },
+  kültür:   { bg:"#EFEBE9", color:"#4E342E" },
+};
+
+let activeCategory = "tümü";
+let searchTerm = "";
+let filterVergi = false;
+let filterDuzenli = false;
+let filterUluslararasi = false;
+let sortMode = "ad";
+
+function getFiltered() {
+  return ORGS.filter(o => {
+    const matchCat = activeCategory === "tümü" || o.cats.includes(activeCategory);
+    const q = searchTerm.toLowerCase();
+    const matchSearch = !q || o.name.toLowerCase().includes(q) || o.desc.toLowerCase().includes(q)
+      || o.cats.some(c => c.includes(q)) || (o.short && o.short.toLowerCase().includes(q));
+    const matchVergi = !filterVergi || o.vergi;
+    const matchDuzenli = !filterDuzenli || o.duzenli;
+    const matchUlus = !filterUluslararasi || o.uluslararasi;
+    return matchCat && matchSearch && matchVergi && matchDuzenli && matchUlus;
+  }).sort((a, b) => {
+    if (sortMode === "ad") return a.name.localeCompare(b.name, "tr");
+    if (sortMode === "köklü") return a.kuruluş - b.kuruluş;
+    if (sortMode === "yeni") return b.kuruluş - a.kuruluş;
+    return 0;
+  });
+}
+
+function updateCounts() {
+  const cats = ["tümü","eğitim","sağlık","çevre","hayvan","insani","çocuk","engelli","afet","kadın","kültür"];
+  cats.forEach(cat => {
+    const prev = activeCategory;
+    const prevSearch = searchTerm;
+    const prevV = filterVergi, prevD = filterDuzenli, prevU = filterUluslararasi;
+    // count for this cat with current filters except cat filter
+    const cnt = ORGS.filter(o => {
+      const matchCat = cat === "tümü" || o.cats.includes(cat);
+      const q = prevSearch.toLowerCase();
+      const matchSearch = !q || o.name.toLowerCase().includes(q) || o.desc.toLowerCase().includes(q)
+        || o.cats.some(c => c.includes(q)) || (o.short && o.short.toLowerCase().includes(q));
+      const matchVergi = !prevV || o.vergi;
+      const matchDuzenli = !prevD || o.duzenli;
+      const matchUlus = !prevU || o.uluslararasi;
+      return matchCat && matchSearch && matchVergi && matchDuzenli && matchUlus;
+    }).length;
+    const el = document.getElementById("cnt-" + cat);
+    if (el) el.textContent = cnt;
+  });
+}
+
+function renderCards() {
+  const filtered = getFiltered();
+  const grid = document.getElementById("cards-grid");
+  document.getElementById("result-count").textContent = filtered.length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state">
+      <div class="emoji">🔍</div>
+      <h3>Sonuç bulunamadı</h3>
+      <p>Farklı bir arama veya kategori deneyin.</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(o => {
+    const tagHtml = o.cats.map(c => {
+      const cc = CAT_COLORS[c] || { bg:"#eee", color:"#333" };
+      const labels = { eğitim:"Eğitim", sağlık:"Sağlık", çevre:"Çevre", hayvan:"Hayvan",
+        insani:"İnsani Yardım", çocuk:"Çocuk", engelli:"Engelli", afet:"Afet", kadın:"Kadın", kültür:"Kültür" };
+      return `<span class="tag" style="background:${cc.bg};color:${cc.color}">${labels[c]||c}</span>`;
+    }).join("");
+
+    const vergiTag = o.vergi ? `<span class="tag" style="background:#E8F5E9;color:#2E7D32">Vergi İndirimi</span>` : "";
+
+    const btnLabel = o.url && o.url !== "#" ? "Bağış Yap" : "Yakında";
+    const btnHref = o.url && o.url !== "#" ? o.url : "javascript:void(0)";
+
+    return `<div class="card">
+      <div class="card-header">
+        <div class="card-icon" style="background:${o.bg}">${o.icon}</div>
+        <div>
+          <div class="card-name">${o.name}</div>
+          <div class="card-subtitle">Kuruluş: ${o.kuruluş}${o.uluslararasi ? " · Uluslararası" : ""}</div>
+        </div>
+      </div>
+      <div class="card-desc">${o.desc}</div>
+      <div class="card-tags">${tagHtml}${vergiTag}</div>
+      <div class="card-footer">
+        <div class="verified-badge">
+          <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#2E7D32" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+          </svg>
+          Güvenilir kuruluş
+        </div>
+        <a class="donate-btn" href="${btnHref}" target="_blank" rel="noopener">${btnLabel} →</a>
+      </div>
+    </div>`;
+  }).join("");
+
+  updateCounts();
+}
+
+// EVENT LISTENERS
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeCategory = btn.dataset.cat;
+    renderCards();
+  });
+});
+
+document.getElementById("search-input").addEventListener("input", e => {
+  searchTerm = e.target.value;
+  renderCards();
+});
+
+document.getElementById("filter-vergi").addEventListener("change", e => {
+  filterVergi = e.target.checked;
+  renderCards();
+});
+document.getElementById("filter-duzenli").addEventListener("change", e => {
+  filterDuzenli = e.target.checked;
+  renderCards();
+});
+document.getElementById("filter-uluslararasi").addEventListener("change", e => {
+  filterUluslararasi = e.target.checked;
+  renderCards();
+});
+document.getElementById("sort-select").addEventListener("change", e => {
+  sortMode = e.target.value;
+  renderCards();
+});
+
+// INIT
+renderCards();
+</script>
+</body>
+</html>
