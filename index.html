@@ -395,17 +395,14 @@
     </div>
     <div class="stats-row">
       <div class="stat">
-        <div class="stat-number" id="stat-total">40</div>
+        <div class="stat-number" id="stat-total">39</div>
         <div class="stat-label">Kuruluş</div>
       </div>
       <div class="stat">
         <div class="stat-number">10</div>
         <div class="stat-label">Kategori</div>
       </div>
-      <div class="stat">
-        <div class="stat-number">%100</div>
-        <div class="stat-label">Resmi Onaylı</div>
-      </div>
+
     </div>
   </div>
 </header>
@@ -457,6 +454,20 @@
         Uluslararası faaliyet
       </label>
     </div>
+
+    <button id="apply-filters-btn" style="
+      width:100%;
+      padding: 10px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s;
+    ">Filtre Uygula</button>
   </aside>
 
   <main class="content">
@@ -537,11 +548,12 @@ const ORGS = [
   { id:17, name:"Patileri Koruma Derneği", short:"PKD", icon:"🐕", bg:"#FFF3E0",
     desc:"Sokak hayvanlarının tedavisi, kısırlaştırılması ve adoptasyonu konularında gönüllü ağlarıyla çalışan dernek.",
     cats:["hayvan"], kuruluş:2010, url:"#", domain:null, vergi:false, duzenli:true, uluslararasi:false },
+  { id:41, name:"Göcek Animal Rescue", short:"GAR", icon:"🐾", bg:"#FFF3E0",
+    desc:"Göcek'teki sokak köpeklerini ve kedileri barınakta koruyan, sahiplendiren ve veteriner hizmetleriyle destekleyen gönüllü kurtarma kuruluşu.",
+    cats:["hayvan"], kuruluş:2019, url:"https://gocekanimalrescue.com", domain:"gocekanimalrescue.com", vergi:false, duzenli:true, uluslararasi:false },
 
   // İNSANİ YARDIM
-  { id:18, name:"Kızılay", short:"Kızılay", icon:"🔴", bg:"#FFEBEE",
-    desc:"Türkiye'nin en köklü insani yardım kuruluşu. Afet, kan bağışı ve sosyal yardım alanlarında 140+ yıldır faaliyet gösteriyor.",
-    cats:["insani","afet"], kuruluş:1868, url:"https://www.kizilay.org.tr", domain:"kizilay.org.tr", vergi:true, duzenli:true, uluslararasi:true },
+
   { id:19, name:"İHH İnsani Yardım Vakfı", short:"İHH", icon:"🕌", bg:"#FFEBEE",
     desc:"Dünyada 120'den fazla ülkede insani yardım projeleri yürüten Türkiye merkezli uluslararası vakıf.",
     cats:["insani"], kuruluş:1992, url:"https://www.ihh.org.tr", domain:"ihh.org.tr", vergi:true, duzenli:true, uluslararasi:true },
@@ -612,9 +624,7 @@ const ORGS = [
   { id:38, name:"İstanbul Kültür Sanat Vakfı (İKSV)", short:"İKSV", icon:"🎭", bg:"#EFEBE9",
     desc:"İstanbul Film, Müzik, Caz ve Bienal festivallerini düzenleyen Türkiye'nin en prestijli kültür sanat vakfı.",
     cats:["kültür"], kuruluş:1973, url:"https://www.iksv.org", domain:"iksv.org", vergi:true, duzenli:false, uluslararasi:false },
-  { id:39, name:"Anadolu Kültür", short:"AK", icon:"🎨", bg:"#EFEBE9",
-    desc:"Barış ve kültürlerarası diyalog projelerine odaklanan, Türkiye ve Ermenistan arasında köprü kuran kültür kuruluşu.",
-    cats:["kültür"], kuruluş:2002, url:"https://www.anadolukultur.org", domain:"anadolukultur.org", vergi:false, duzenli:false, uluslararasi:true },
+
   { id:40, name:"Türk Müzik Vakfı", short:"TMV", icon:"🎵", bg:"#EFEBE9",
     desc:"Türk müziğinin araştırılması, korunması ve yeni nesillere aktarılması için burs ve projeler yürüten vakıf.",
     cats:["kültür","eğitim"], kuruluş:1990, url:"#", domain:null, vergi:true, duzenli:false, uluslararasi:false },
@@ -747,7 +757,6 @@ document.querySelectorAll(".filter-btn").forEach(btn => {
     document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
     btn.classList.add("active");
     activeCategory = btn.dataset.cat;
-    renderCards();
   });
 });
 
@@ -758,15 +767,21 @@ document.getElementById("search-input").addEventListener("input", e => {
 
 document.getElementById("filter-vergi").addEventListener("change", e => {
   filterVergi = e.target.checked;
-  renderCards();
 });
 document.getElementById("filter-duzenli").addEventListener("change", e => {
   filterDuzenli = e.target.checked;
-  renderCards();
 });
 document.getElementById("filter-uluslararasi").addEventListener("change", e => {
   filterUluslararasi = e.target.checked;
+});
+document.getElementById("apply-filters-btn").addEventListener("click", () => {
   renderCards();
+});
+document.getElementById("apply-filters-btn").addEventListener("mouseover", e => {
+  e.target.style.background = "var(--accent-mid)";
+});
+document.getElementById("apply-filters-btn").addEventListener("mouseout", e => {
+  e.target.style.background = "var(--accent)";
 });
 document.getElementById("sort-select").addEventListener("change", e => {
   sortMode = e.target.value;
